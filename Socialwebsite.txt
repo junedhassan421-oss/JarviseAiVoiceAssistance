@@ -1,0 +1,133 @@
+pip install wikipedia   or bhi install jo jo hum voice denge wo open krege kon kon install kre
+Bilkul! Jarvis ko voice commands se different tasks karwane ke liye kuch Python libraries install karni hongi.
+
+Lekin ek baat: Har feature ke liye library install karna zaroori nahi hai. Python mein kuch features pehle se available hain.
+
+1. Jarvis ke liye useful Python libraries
+Library
+
+Kaam
+
+SpeechRecognition
+
+Tumhari voice ko text mein convert karna
+
+PyAudio
+
+Microphone se voice record karna
+
+pyttsx3
+
+Jarvis ko bolne ke liye (TTS)
+
+wikipedia
+
+Wikipedia se information lena
+
+pywhatkit
+
+YouTube, Google search aur music play karna
+
+pyautogui
+
+Keyboard aur mouse control karna
+
+requests
+
+APIs se data lena, jaise weather
+
+beautifulsoup4
+
+Websites se information extract karna
+
+psutil
+
+CPU, RAM aur system information lena
+
+pillow
+
+Image processing
+
+2. Install command
+VS Code ke PowerShell Terminal mein ye command run karo:
+
+pip install SpeechRecognition PyAudio pyttsx3 wikipedia pywhatkit pyautogui requests beautifulsoup4 psutil pillow
+
+Tumne pehle SpeechRecognition, PyAudio aur pyttsx3 install kiye hain. Dobara install karne par pip existing installed versions ko check karega.
+
+3. Kuch features ke liye installation nahi chahiye
+Python ke built-in modules:
+
+Module
+
+Kaam
+
+os
+
+Files aur applications open karna
+
+subprocess
+
+External applications run karna
+
+webbrowser
+
+Browser mein websites open karna
+
+datetime
+
+Date aur time batana
+
+time
+
+Delay aur waiting
+
+random
+
+Random responses
+
+Example:
+
+import os
+import webbrowser
+import datetime
+import subprocess
+
+4. Jarvis mein hum kya-kya features banayenge?
+Voice commands
+
+Open Chrome
+
+Open VS Code
+
+Open Notepad
+
+Open Calculator
+
+Internet
+
+Search Google
+
+Search Wikipedia
+
+Open YouTube
+
+Play songs on YouTube
+
+Computer control
+
+Take screenshot
+
+Control mouse and keyboard
+
+Check CPU and RAM
+
+Information
+
+Current date and time
+
+Weather information
+
+General knowledge
+
+Meri recommendation: Pehle voice recognition (takeCommand) aur speaking (speak) properly complete karte hain. Uske baad ek-ek feature add karenge, taaki tumhe har library aur API ka actual use samajh aaye.

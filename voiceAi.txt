@@ -1,0 +1,233 @@
+PS C:\Cooding\Project\PythonProjects> java --version
+java 21.0.3 2024-04-16 LTS
+Java(TM) SE Runtime Environment (build 21.0.3+7-LTS-152)
+Java HotSpot(TM) 64-Bit Server VM (build 21.0.3+7-LTS-152, mixed mode, sharing)
+PS C:\Cooding\Project\PythonProjects> python --version
+Python 3.11.9
+PS C:\Cooding\Project\PythonProjects> pip install pyttsx3
+Collecting pyttsx3
+  Downloading pyttsx3-2.99-py3-none-any.whl.metadata (6.2 kB)
+Collecting comtypes (from pyttsx3)
+  Downloading comtypes-1.5.0-py3-none-any.whl.metadata (7.6 kB)
+Collecting pypiwin32 (from pyttsx3)
+  Downloading pypiwin32-223-py3-none-any.whl.metadata (236 bytes)
+Collecting pywin32 (from pyttsx3)
+  Downloading pywin32-312-cp311-cp311-win_amd64.whl.metadata (11 kB)
+Downloading pyttsx3-2.99-py3-none-any.whl (32 kB)
+Downloading comtypes-1.5.0-py3-none-any.whl (325 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 325.6/325.6 kB 1.1 MB/s eta 0:00:00
+Downloading pypiwin32-223-py3-none-any.whl (1.7 kB)
+Downloading pywin32-312-cp311-cp311-win_amd64.whl (6.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.9/6.9 MB 1.7 MB/s eta 0:00:00
+Installing collected packages: pywin32, comtypes, pypiwin32, pyttsx3
+  WARNING: The scripts pywin32_postinstall.exe and pywin32_testall.exe are installed in 'C:\Users\junai\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\Scripts' which is not on PATH.
+  Consider adding this directory to PATH or, if you prefer to suppress this warning, use --no-warn-script-location.
+  WARNING: The script clear_comtypes_cache.exe is installed in 'C:\Users\junai\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\Scripts' which is not on PATH.
+  Consider adding this directory to PATH or, if you prefer to suppress this warning, use --no-warn-script-location.
+Successfully installed comtypes-1.5.0 pypiwin32-223 pyttsx3-2.99 pywin32-312
+
+[notice] A new release of pip is available: 24.0 -> 26.3.1
+[notice] To update, run: C:\Users\junai\AppData\Local\Microsoft\WindowsApps\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\python.exe -m pip install --upgrade pip
+PS C:\Cooding\Project\PythonProjects> 
+
+
+
+
+
+
+
+import pyttsx3
+
+# Initialize the SAPI5 speech engine
+engine = pyttsx3.init('sapi5')
+
+# Get all available voices
+voices = engine.getProperty('voices')
+
+# Display available voices
+for index, voice in enumerate(voices):
+    print(index, voice.id)
+
+# Select voice
+engine.setProperty('voice', voices[0].id)
+
+# Function to convert text into speech
+def speak(audio):
+    engine.say(audio)
+    engine.runAndWait()
+
+
+# Main program
+if __name__ == "__main__":
+    speak("Junaid is a good boy")
+
+
+
+Line-by-line explanation
+1. import pyttsx3
+
+Python ki text-to-speech library import karta hai.
+
+2. engine = pyttsx3.init('sapi5')
+- init() engine initialize karta hai.
+- sapi5 Windows ka Speech API hai.
+- Iska use Windows ke available speech voices ko access karne ke liye hota hai.
+3. voices = engine.getProperty('voices')
+
+Available voices ki list return karta hai.
+
+4. engine.setProperty('voice', voices[0].id)
+
+Voice select karta hai.
+- voices[0] = First available voice.
+- voices[1] = Second available voice.
+- .id = Selected voice ki unique ID.
+5. def speak(audio):
+
+Ek function create kiya jiska naam speak hai aur audio parameter hai.
+
+6. engine.say(audio)
+
+Jo text diya jayega, use speech ke liye queue mein add karega.
+
+7. engine.runAndWait()
+
+Speech ko actually execute karega aur complete hone tak wait karega.
+
+8. if __name__ == "__main__":
+
+Iska matlab hai ki agar ye Python file directly run ho rahi hai, tabhi neeche wala code execute hoga.
+
+
+
+
+
+
+
+PowerShell mein ye command paste karo:
+Add-Type -AssemblyName System.Speech
+$s = New-Object System.Speech.Synthesis.SpeechSynthesizer
+$s.Speak("Good morning sir!")
+$s.Speak("I am Jarvis, your personal AI assistant.")
+$s.Speak("All systems are online.")
+
+
+
+
+
+Tumhara Jarvis ab successfully microphone se voice sun raha hai aur Google Speech Recognition se text bhi convert kar raha hai. 👍
+
+Tumhare terminal output se ye confirm hai:
+
+Listening...
+Recognizing...
+User said: hello Jarvis Shahrukh Khan according to
+
+Listening...
+Recognizing...
+User said: Shahrukh Khan according Wikipedia
+Problem takeCommand() mein nahi hai. Error Wikipedia search karte waqt aa raha hai:
+
+results = wikipedia.summary(query, sentences=2)
+
+1. Error kyon aa raha hai?
+Tumhari voice recognition ne command ko is tarah convert kiya:
+
+Shahrukh Khan according Wikipedia
+
+Phir tumhara code:
+
+query = query.replace("wikipedia", "")
+
+Sirf wikipedia word remove karta hai. Isliye query mein according bhi bach sakta hai.
+
+Dusri baat, JSONDecodeError ka matlab Wikipedia library ko server se expected JSON response nahi mila. Ye network, Wikipedia API response ya temporary server issue bhi ho sakta hai.
+
+2. Apne Wikipedia logic ko improve karo
+VS Code Editor mein while True: ke andar wala existing Wikipedia code is code se replace karo:
+
+while True:
+    query = takeCommand().lower()
+
+    if query == "none":
+        continue
+
+    if "wikipedia" in query:
+
+        speak("Searching Wikipedia...")
+
+        search_query = query.replace("wikipedia", "")
+        search_query = search_query.replace("according to", "")
+        search_query = search_query.replace("according", "")
+        search_query = search_query.replace("hello jarvis", "")
+        search_query = search_query.strip()
+
+        if not search_query:
+            speak("Please tell me what to search.")
+            continue
+
+        try:
+            results = wikipedia.summary(search_query, sentences=2)
+
+            speak("According to Wikipedia")
+            speak(results)
+
+        except wikipedia.exceptions.DisambiguationError:
+            speak("There are multiple results. Please be more specific.")
+
+        except wikipedia.exceptions.PageError:
+            speak("Sorry, no Wikipedia page was found.")
+
+        except Exception as e:
+            print("Wikipedia Error:", e)
+            speak("Sorry sir, I could not connect to Wikipedia.")
+
+3. Ab ye kaise work karega?
+Tumhari voice command
+
+Jarvis ka action
+
+Shahrukh Khan Wikipedia
+
+Shahrukh Khan search
+
+Python Wikipedia
+
+Python search
+
+India Wikipedia
+
+India search
+
+Hello Jarvis Shahrukh Khan according to Wikipedia
+
+Shahrukh Khan search
+
+4. Ek important concept seekho
+try:
+    results = wikipedia.summary(search_query, sentences=2)
+
+Yahan try ke andar risky operation hai.
+
+except Exception as e:
+    print("Wikipedia Error:", e)
+
+Agar Wikipedia API ya internet mein problem aati hai, to program crash hone ke bajay error handle karega.
+
+Note: Tumhara original JSONDecodeError sirf query cleaning se fix hona guaranteed nahi hai. Agar cleaned query ke baad bhi error aaye, to internet/API response issue investigate karna hoga.
+
+Abhi tumhara next target hona chahiye: Wikipedia search ko stable banana, phir voice command se Chrome, YouTube, VS Code aur Calculator open karna.
+
+
+terminal se run
+VS Code ke PowerShell Terminal mein ye command run karo:
+
+python -u "C:\Cooding\Project\PythonProjects\JarviseAiVoiceAssistance\VoiceAI.py"
+
+Bas itna hi Terminal mein paste karna hai.
+
+Python code → VS Code Editor mein.
+
+Run command → PowerShell Terminal mein.
+
+Jarvis start hoga aur microphone se command sunega.

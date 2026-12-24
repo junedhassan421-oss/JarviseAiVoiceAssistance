@@ -1,0 +1,38 @@
+
+तुम्हारे पहले pyttsx3 वाले code में मुख्य समस्या speech engine के multiple say() commands को process करने में थी।
+
+दोनों codes में अंतर
+pyttsx3
+
+System.Speech
+
+Python library है
+
+Windows की built-in speech library है
+
+engine.say() से speech queue होती है
+
+$s.Speak() सीधे speech बोलता है
+
+runAndWait() queue process करता है
+
+हर Speak() call पूरी होने तक wait करता है
+
+तुम्हारे PC पर multiple sentences नहीं बोल रहा था
+
+PowerShell test में तीनों sentences बोले
+
+तुम्हारे पुराने code में एक और बात
+तुमने लिखा था:
+
+engine.say("Good Morning sir!")
+engine.say("I am Jarvis, your personal AI assistant.")
+engine.runAndWait()
+
+यह technically सही है। pyttsx3 में दोनों sentences queue होने चाहिए थे। इसलिए इसे तुम्हारी coding mistake नहीं कहेंगे।
+
+अब क्या बेहतर है?
+मेरी सलाह है कि फिलहाल System.Speech इस्तेमाल करो क्योंकि यह तुम्हारे PC पर सही काम कर रहा है।
+
+और एक बात: तुम्हारा speak() function और wiseme() function सही programming concepts पर आधारित हैं। तुमने एक actual software debugging problem solve की है।
+
